@@ -22,14 +22,14 @@ It is presented as a portfolio artifact for scripting, workflow automation and m
 | Owner | [Luong Hai Long](https://github.com/lhlizdabezt) |
 | Portfolio track | Automation tooling, subtitle workflow scripting, technical documentation |
 | Primary stack | Aegisub, Lua, MoonScript, ASS subtitles, automation macros, motion tracking, FFmpeg/libass review |
-| Release | [2026 portfolio refresh](https://github.com/lhlizdabezt/aegisub-automation-pack/releases/tag/portfolio-refresh-2026-08-29) |
+| Release | [Latest project release](https://github.com/lhlizdabezt/aegisub-automation-pack/releases/latest) |
 | Tags | [Version tags](https://github.com/lhlizdabezt/aegisub-automation-pack/tags) |
 | Profile links | [GitHub](https://github.com/lhlizdabezt), [LinkedIn](https://www.linkedin.com/in/lhlizdabezt), [YouTube](https://www.youtube.com/@lhlizdabezt), [TikTok](https://www.tiktok.com/@wageseadrake) |
 
 ## Visual Evidence
 
 <p align="center">
-  <img src="assets/aegisub-workflow.gif" alt="Animated Aegisub subtitle workflow visual with line-free cards" width="82%" />
+  <img src="assets/aegisub-workflow.gif" alt="Four Aegisub workflow stages, with the active stage highlighted" width="82%" />
 </p>
 
 <p align="center">
@@ -37,7 +37,8 @@ It is presented as a portfolio artifact for scripting, workflow automation and m
   <img src="assets/preview-kyoukai-phase.png" alt="Synthetic ASS phase-color preview for subtitle typesetting review" width="45%" />
 </p>
 
-The visual assets are checked into the repository so reviewers do not depend on external banner services. SVG text is English and ASCII-safe, with no connector lines placed behind labels.
+The workflow preview highlights each step in place. The two stills show the
+synthetic glow and phase-color examples included in the repository.
 
 ## Reviewer Map
 
