@@ -1,39 +1,21 @@
 # Changelog
 
-## Portfolio Review Refresh - 2026-06-03
+## 1.2.0 (December 19, 2026)
 
-### Added
+Added a standalone preview script, English example lines, and a frame comparison at the color transition. Documented authors and dependencies for the macro collection.
 
-- Rebuilt the README with a full reviewer map, visual evidence section, usage steps, verification commands, FAQ and contact table.
-- Added direct README references to the workflow GIF and synthetic ASS preview PNGs.
+## December 7, 2026
 
-### Improved
+Replaced the animated connectors with a fixed four-stage diagram. Each stage highlights in turn.
 
-- Clarified that this is workflow automation and documentation evidence, not a commercial subtitle platform.
-- Removed a crowded caption band from `assets/aegisub-hero.svg` to prevent visual overlap.
-- Preserved English-only public copy and ASCII-safe SVG text.
+## August 29, 2026
 
-## English Visual Portfolio Refresh - 2026-06-02
+Removed the duplicate profile counter from the README.
 
-### Added
+## June 2–3, 2026
 
-- Added an ASCII-safe animated SVG visual for GitHub README rendering.
-- Rewrote the remaining Vietnamese Markdown documentation into English for HR and engineering review.
-- Clarified repository boundaries: community/workflow automation evidence, not commercial subtitle software.
+Translated the documentation into English and linked the workflow GIF and two preview images.
 
-### Improved
+## [1.1.0](docs/RELEASE_NOTES_v1.1.0.md)
 
-- Standardized the portfolio language around Aegisub, Lua, MoonScript, ASS subtitle effects and repeatable workflow tooling.
-- Kept technical examples focused on self-authored snippets and workflow decisions.
-
-## v1.1.0 - Aegisub Automation Pack Portfolio Refresh
-
-### Added
-
-- Added portfolio-facing README structure with repository scope, reviewer map, evidence highlights and release links.
-- Added documentation for ASS effect thinking and an example case study.
-- Added a pipeline visual under `assets/ass-effect-pipeline.svg`.
-
-### Notes
-
-This repository does not distribute original anime/video media or full source subtitles. Examples are limited to technical snippets and workflow notes.
+Documented a two-layer glow and an outline color change.

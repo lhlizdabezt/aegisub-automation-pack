@@ -1,15 +1,7 @@
-# Portfolio Refresh - August 29, 2026
+# Version 1.2.0
 
-## Scope
+The [examples ZIP](https://github.com/lhlizdabezt/aegisub-automation-pack/releases/download/v1.2.0/subtitle-examples.zip) includes two English ASS samples, the FFmpeg preview script, two reference PNGs, and instructions. It contains no video, fonts, native libraries, or third-party macros.
 
-This release keeps the Aegisub automation pack focused on its actual Lua, MoonScript, ASS, and synthetic-preview material while removing the duplicate profile-view badge from the project README.
+The [macro guide](docs/PORTFOLIO.md) lists authors for all 27 entry files and explains the dependencies of three tools. The existing community scripts, their notices, and the configuration files are unchanged.
 
-## Included
-
-- Tagged source archive containing automation macros, shared modules, configurations, synthetic ASS examples, and documentation.
-- Checked workflow GIF, SVG visual, and synthetic preview PNGs.
-- Release link updated to this immutable snapshot.
-
-## Boundary
-
-The repository documents a typesetting and workflow-automation pack. It does not distribute original video media or claim authorship of every bundled upstream Aegisub dependency.
+The samples rendered with FFmpeg 8.1.1 on Windows. See the [frame comparison](docs/CASE_STUDY_KYOUKAI.md) for a check at the 1.37 s transition. Macro compatibility depends on the local Aegisub build.

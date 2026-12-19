@@ -1,34 +1,17 @@
-# Case Study: Kyoukai no Kanata OP Typesetting Workflow
+# Change the outline at a cut
 
-This case study records the engineering thinking behind a subtitle-typesetting workflow. The repository does not include original video, anime media or full subtitle sources; it preserves technical decisions and ASS snippets for review.
+The [timed example](../examples/effects/kyoukai-phase-color-snippets.ass) keeps the first sentence visible across a color change. Two pairs of events meet at 1.37 s. The outgoing pair uses `\fad(120,0)` and the incoming pair uses `\fad(0,180)`. Neither pair fades at the shared boundary.
 
-## Objective
+![Three time ranges with tan, blue, and red outline colors](../assets/portfolio-motion.svg)
 
-| Initial issue | Technical handling |
-|---|---|
-| Inconsistent lyric color across nearby lines | Choose color by scene context and split phases when the visual context changes |
-| Border and blur looked too harsh | Use a soft glow layer under a clean white readable layer |
-| Too many transforms, clips and noisy lines | Reduce normal lyrics to two clear layers |
-| Shadow polluted the readable text | Remove shadow from the primary lyric layer |
-| A few special lines needed the old style | Keep a separate block only when the special style carries the intended visual identity |
+ASS color tags store blue, green, and red in that order. For example, `\3c&H86A7D5&` gives an RGB outline of `#D5A786`. The swatches show the underlying colors. Blur, transparency, and the background affect their appearance on screen.
 
-## Main Layer Formula
+## Compare adjacent frames
 
-| Layer | Role | Main tags |
-|---|---|---|
-| 1 | Soft colored glow | `\blur`, `\bord`, alpha control and scene-matched border color |
-| 2 | Readable white text | low blur, no border and white fill |
+Run this PowerShell command from the repository root. The synthetic input supplies one frame every 10 ms. The output begins at 1.36 s and includes the first frame of the blue phase at 1.37 s.
 
-## Technical Lessons
+~~~powershell
+ffmpeg -n -f lavfi -i "color=c=0x152231:s=1920x1080:r=100:d=1.4" -vf "ass=examples/effects/kyoukai-phase-color-snippets.ass,crop=1920:240:0:840" -ss 1.36 -frames:v 2 cut-%02d.png
+~~~
 
-- A clean effect is usually a small number of correct tags, not a large number of animated tags.
-- Use `\fad` for entry and exit timing; avoid transform-heavy blur/border animation unless it is visually necessary.
-- Render cropped subtitle regions for faster glow review before running a full-frame pass.
-- Split phases by scene context instead of forcing one color across every frame.
-- Keep special gradient blocks only when they explain a real visual decision.
-
-## Verification Command
-
-```powershell
-ffmpeg -i input.mp4 -vf "ass=preview.ass,crop=1920:320:0:760" -frames:v 1 preview.png
-```
+Compare `cut-01.png` and `cut-02.png`. The white lettering should stay in place while the outline changes color. The second phase ends at 7.21 s. The next sentence starts at 7.40 s after a 190 ms gap.

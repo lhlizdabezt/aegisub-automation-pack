@@ -1,144 +1,48 @@
-# Aegisub Automation Pack for Subtitle Typesetting
+# Aegisub Automation Pack
 
-<p align="center">
-  <a href="https://github.com/lhlizdabezt/aegisub-automation-pack/releases/latest"><img src="https://img.shields.io/github/v/release/lhlizdabezt/aegisub-automation-pack?style=for-the-badge&logo=github&label=Release" alt="Latest release for aegisub-automation-pack" /></a>
-  <a href="https://github.com/lhlizdabezt/aegisub-automation-pack/tags"><img src="https://img.shields.io/github/v/tag/lhlizdabezt/aegisub-automation-pack?style=for-the-badge&logo=git&label=Tag" alt="Latest tag for aegisub-automation-pack" /></a>
-  <img src="https://img.shields.io/badge/Portfolio-US%20English%20review%20ready-0f766e?style=for-the-badge" alt="US English portfolio ready" />
-</p>
+I maintain this collection of 27 community scripts for subtitle timing, color, and motion tracking. The two Advanced SubStation Alpha (ASS) examples below show how I separate a soft outline from the text and change its color at a cut.
 
-<p align="center">
-  <img src="assets/portfolio-motion.svg" alt="Animated line-free visual for Aegisub automation, Lua, MoonScript and typesetting workflow evidence" width="100%" />
-</p>
+[Download the examples](https://github.com/lhlizdabezt/aegisub-automation-pack/releases/latest/download/subtitle-examples.zip) · [Macro authors and dependencies](docs/PORTFOLIO.md) · [Release notes](RELEASE_NOTES.md)
 
-## Overview
+## Two ways to style a subtitle
 
-This repository packages an Aegisub automation workflow for subtitle typesetting practice: Lua and MoonScript macros, ASS effect helpers, timing utilities, color or gradient tools, motion-tracking support, reusable configs and small synthetic examples.
+**Two-layer glow at 1.00 s.** The [lower layer](examples/effects/tamako-glow-2-layer.ass) draws a blurred blue outline. A second event draws the same words in white with no border. [See the layer settings](docs/HIEU_UNG_ASS.md).
 
-It is presented as a portfolio artifact for scripting, workflow automation and media-tool QA. It is not a commercial subtitle product, and it does not redistribute original anime/video media or full source subtitle files.
+![White station announcement with a soft blue outline on a dark background](assets/preview-tamako-glow.png)
 
-| Field | Details |
-|---|---|
-| Repository | [aegisub-automation-pack](https://github.com/lhlizdabezt/aegisub-automation-pack) |
-| Owner | [Luong Hai Long](https://github.com/lhlizdabezt) |
-| Portfolio track | Automation tooling, subtitle workflow scripting, technical documentation |
-| Primary stack | Aegisub, Lua, MoonScript, ASS subtitles, automation macros, motion tracking, FFmpeg/libass review |
-| Release | [Latest project release](https://github.com/lhlizdabezt/aegisub-automation-pack/releases/latest) |
-| Tags | [Version tags](https://github.com/lhlizdabezt/aegisub-automation-pack/tags) |
-| Profile links | [GitHub](https://github.com/lhlizdabezt), [LinkedIn](https://www.linkedin.com/in/lhlizdabezt), [YouTube](https://www.youtube.com/@lhlizdabezt), [TikTok](https://www.tiktok.com/@wageseadrake) |
+**Color change at 1.37 s.** The [second example](examples/effects/kyoukai-phase-color-snippets.ass) starts with the warm outline shown here at 0.80 s. It switches to blue without fading the letters at the cut. [Compare the timing and colors](docs/CASE_STUDY_KYOUKAI.md).
 
-## Visual Evidence
+![White text with a warm outline before the color change](assets/preview-kyoukai-phase.png)
 
-<p align="center">
-  <img src="assets/aegisub-workflow.gif" alt="Four Aegisub workflow stages, with the active stage highlighted" width="82%" />
-</p>
+## Render both examples
 
-<p align="center">
-  <img src="assets/preview-tamako-glow.png" alt="Synthetic ASS glow preview for subtitle typesetting review" width="45%" />
-  <img src="assets/preview-kyoukai-phase.png" alt="Synthetic ASS phase-color preview for subtitle typesetting review" width="45%" />
-</p>
+1. Extract the examples ZIP or clone this repository. Open PowerShell in the folder containing `scripts` and `examples`.
+2. Use Python 3.10 or later and an FFmpeg build with the `ass` filter. Run `ffmpeg -hide_banner -h filter=ass` to check availability. The samples use Arial. Font substitution can change spacing.
+3. Choose a new output folder and run the [preview script](scripts/render_examples.py).
 
-The workflow preview highlights each step in place. The two stills show the
-synthetic glow and phase-color examples included in the repository.
+~~~powershell
+python scripts/render_examples.py previews
+~~~
 
-## Reviewer Map
+The script generates a solid background at 1920 × 1080, renders the subtitles with libass, and saves two 1280 × 160 PNG crops. It leaves existing folders untouched. The examples require no video, Aegisub installation, or community dependencies.
 
-| Review need | Start here | What it proves |
-|---|---|---|
-| Quick project scan | `README.md`, `docs/PORTFOLIO.md` | Scope, review path, repository boundaries |
-| Automation scripts | `automation/autoload/`, `automation/include/` | Lua and MoonScript macro material used in Aegisub workflows |
-| Config examples | `config/`, `zeref-cfg/`, `*.conf`, `hotkey.json` | Repeatable local workflow settings without personal recovery data |
-| ASS effect thinking | `docs/HIEU_UNG_ASS.md`, `docs/CASE_STUDY_KYOUKAI.md` | Layering, glow, timing and crop-preview decisions |
-| Synthetic evidence | `examples/effects/`, `assets/` | Reviewable snippets and visuals without copyrighted media |
-| Version history | `CHANGELOG.md`, `RELEASE_NOTES.md`, GitHub releases | Auditable public snapshots |
+## Try a macro in Aegisub
 
-## Evidence Highlights
+![Select subtitle lines, run a macro, inspect the effect, then save the result](assets/aegisub-workflow.gif)
 
-- Curated Aegisub automation folders with Lua and MoonScript macros for subtitle grid operations, tags, shapes, gradients, motion data and workflow utilities.
-- ASS effect notes that explain two-layer glow construction, phase-aware color decisions and fast crop-preview verification.
-- Synthetic `.ass` examples for reviewable effect snippets without original video redistribution.
-- Visual assets stored under `assets/` for GitHub README rendering, including a line-free animated SVG, workflow GIF and static preview PNGs.
-- Release-backed documentation and repository metadata for HR, engineering and academic portfolio review.
+1. Open a copy of one sample in Aegisub. Back up your current settings before changing automation folders.
+2. Pick one script from [automation/autoload](automation/autoload). Check its header and required modules against [automation/include](automation/include) and your build. Load the script through the Automation manager. Resolve missing modules before proceeding.
+3. Select a pair of dialogue events with the same timing. Run the macro from the Automation menu and compare the result against the original at the same timestamp.
+4. Inspect the first and last visible frames. Save a separate ASS file if the timing and outline look correct.
 
-## Repository Structure
+The [configuration files](config) and [keyboard shortcuts](hotkey.json) reflect one setup. Keep your existing settings unless you need a specific option. The full repository includes native dependencies. The [examples ZIP](https://github.com/lhlizdabezt/aegisub-automation-pack/releases/latest/download/subtitle-examples.zip) omits those binaries and the macro collection.
 
-| Path | Purpose |
-|---|---|
-| `automation/autoload/` | Aegisub macro entry points loaded by the Automation manager |
-| `automation/include/` | Shared Lua/MoonScript modules and bundled runtime dependencies |
-| `config/` | Macro configuration files that make repeated operations reproducible |
-| `docs/` | Portfolio notes, ASS effect notes and workflow case study |
-| `examples/effects/` | Synthetic ASS snippets for glow and phase-color review |
-| `assets/` | Self-hosted SVG, GIF and PNG visual evidence for GitHub rendering |
-| `CHANGELOG.md` | Human-readable project history |
-| `RELEASE_NOTES.md` | Latest public release notes |
+## Common questions
 
-## How to Use
+**Why is the first frame blank?** Both examples fade in over 120 ms. Check a frame inside the event, such as 0.80 s.
 
-1. Install Aegisub or a compatible maintained build.
-2. Copy selected files from `automation/autoload/` into the Aegisub automation autoload directory.
-3. Copy required shared modules from `automation/include/` when a macro depends on them.
-4. Place any matching config file from `config/` or the top-level `.conf` files into the expected Aegisub config path.
-5. Restart Aegisub or reload automation scripts.
-6. Open a test `.ass` file, select a small line group and run the macro from the Automation menu.
-7. Review output on a synthetic sample first before using the workflow on real subtitle work.
+**Why are there two rows for each line?** One supplies the outline and the other supplies the text. Move both rows together when retiming.
 
-## Verification
+**What has been tested?** The examples rendered with FFmpeg 8.1.1 and libass on Windows. The individual community macros and bundled binaries have not been tested across Aegisub builds.
 
-Render a cropped subtitle preview with FFmpeg/libass:
-
-```powershell
-ffmpeg -i input.mp4 -vf "ass=preview.ass,crop=1920:320:0:760" -frames:v 1 preview.png
-```
-
-Check SVG text safety:
-
-```powershell
-@'
-from pathlib import Path
-for path in Path("assets").glob("*.svg"):
-    bad = sorted({ch for ch in path.read_text(encoding="utf-8") if ord(ch) > 127})
-    print(path, "non_ascii=", len(bad))
-'@ | python -
-```
-
-Inspect the current release:
-
-```powershell
-gh release view --repo lhlizdabezt/aegisub-automation-pack
-```
-
-## FAQ
-
-| Question | Answer |
-|---|---|
-| Is this a production subtitle platform? | No. It is a portfolio and workflow automation pack for Aegisub practice and review. |
-| Does it include original anime/video media? | No. The repository keeps technical snippets and synthetic previews only. |
-| Why Lua and MoonScript? | Aegisub automation workflows commonly use Lua, while several community macro systems and helpers are written in MoonScript. |
-| Why include visuals? | The visuals make the repository reviewable quickly and show that the documentation was checked for GitHub rendering. |
-| What should reviewers focus on first? | Read the overview, inspect `automation/autoload/`, then check the docs and synthetic effect examples. |
-
-## Scope and Boundaries
-
-This repository demonstrates scripting discipline, documentation, release packaging and subtitle-workflow automation. Some automation material references public community tooling and dependency metadata. The portfolio claim is about maintaining, packaging, documenting and applying the workflow, not claiming authorship of every upstream Aegisub ecosystem dependency.
-
-## Portfolio Context
-
-Luong Hai Long is an Electronics and Telecommunications Engineering student at VNUHCM - University of Science. This repository supports a broader engineering portfolio that also includes computer vision, AI/ML, network communications, FPGA/SoC and embedded systems work.
-
-## Contact
-
-| Channel | Link |
-|---|---|
-| Work email | [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
-| Student email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn) |
-| Phone | [+84 988 114 708](tel:+84988114708) |
-| GitHub | [github.com/lhlizdabezt](https://github.com/lhlizdabezt) |
-| LinkedIn | [linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
-| Facebook | [facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
-| Instagram | [instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |
-| YouTube | [youtube.com/@lhlizdabezt](https://www.youtube.com/@lhlizdabezt) |
-| TikTok | [tiktok.com/@wageseadrake](https://www.tiktok.com/@wageseadrake) |
-
-## Writing Standard
-
-The public text is written in US English with a restrained, evidence-first style: clear technical nouns, bounded claims, explicit source paths, release-backed assets and no unsupported superlatives.
+Maintained by [Luong Hai Long](https://github.com/lhlizdabezt). The [community authors](docs/PORTFOLIO.md) retain credit for their scripts and libraries.
